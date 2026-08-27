@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--CS-->
+<link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/css/signup.css}">
+
+<!--JS-->
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}" defer></script>
+<title th:text="#{user.signup.title}"></title>
+</head>
+<body class="bg-light">
+    <form id="signup-form" method="post" action="/user/signup" class="form-signup mt-5">
+        <h2 class="text-center" th:text="#{user.signup.title}"></h2>
+        
+        <!--ID-->
+        <div class="form-group">
+            <label for="userId" th:text="#{userId}"></label>
+            <input type="text" id="userId" class="form-control">    
+        </div>
+        
+        <!--パスワード-->
+        <div class="form-group">
+            <label for="userName" th:text="#{password}"></label>
+            <input type="text" id="userName" class="form-control">
+        </div>
+        
+        <!--ユーザー名-->
+        <div class="form-group">
+            <label for="birthday" th:text="#{userName}"></label>
+            <input type="text" id="birthday" class="form-control" placeholder="YYYYY/MM/DD">
+        </div>
+        
+        <!--年齢-->
+        <div class="form-group">
+            <label for="age" th:text="#{age}"></label>
+            <input type="text" id="age" class="form-control">
+        </div>
+        
+        <!--性別-->
+        <div class="form-group mt-2">
+            <label class="me-3" th:text="#{gender}"></label>
+            <!--ラジオ-->
+            <div th:each="item : ${genderMap}" class="form-check-inline">
+                <input type="radio" calss="form-check" th:value="${item.value}">
+                <label class="form-check-label" th:text="${item.key}"></label>
+            </div>
+        </div>
+        <!--登録ボタン-->
+        <input type="submit" th:value="#{user.signup.btn}" class="btn btn-primary w-100 mt-4">
+        <!--ログイン画面案内-->
+        <div class="text-center mt-2">
+            <a th:href="@{/login}" th:text="#{link.login}"></a>
+        </div>
+    </form>
+
+</body>
+</html>
